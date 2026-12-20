@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.2.2
+
+- Added guidance on what to explain in code comments and PR descriptions. The new rule excludes task prompts, chat history, and editing steps from maintainer-facing prose.
+
 ## v1.2.1
 
 - Added Workflow step 3 requiring the task/TODO tool to be maintained as the live task plan for non-trivial work.

@@ -92,6 +92,7 @@ The main agent remains an active builder. It owns scoping, a substantive main tr
 - Stay within the requested outcome. Make supporting changes only when required for correctness, safety, or valid verification; explain material additions to scope.
 - Prefer the smallest change that satisfies those constraints. Do not modify working code without clear justification.
 - Reuse existing abstractions, helpers, dependencies, style, naming, structure, and error handling.
+- Use code comments to explain current behavior and its rationale. Use PR descriptions to explain what changed and why. In all maintainer-facing prose, never quote, paraphrase, or allude to task prompts, chat history, agent instructions, or the editing process. State relevant requirements, decisions, and evidence directly.
 - Note adjacent issues separately unless they are required to complete the requested change.
 - Add dependencies only when necessary. Prefer existing dependencies; if a new one is needed, choose the smallest viable option.
 
