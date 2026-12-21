@@ -82,8 +82,11 @@ The main agent remains an active builder. It owns scoping, a substantive main tr
 ## Testing
 
 - Preserve existing tests. Update tests when behavior changes. Do not silently change tested behavior.
+- ALWAYS ensure that new tests use the same style as existing tests for all parts of the test.
+- ALWAYS check whether the behavior of a new test is already covered by an existing test.
+- PREFER explicit fixture setup and command arguments over local helpers that hide the inputs just to reduce repetition.
 - Scope validation proportionally: docs/text readback; type/API targeted typecheck or test; runtime/UI targeted test, lint, or build.
-- If relevant checks already fail, state that and do not attribute them to your work.
+- If relevant checks already fail, state that and do not attribute them to your work. NEVER assume test failures are pre-existing; it is very rare that `main` has warnings.
 - If verification fails after your change, diagnose the cause. Continue only while each retry is supported by new evidence and remains within scope; otherwise stop and report the failure.
 - If full validation is impractical, run the narrowest relevant check and state what was not verified.
 
@@ -93,6 +96,7 @@ The main agent remains an active builder. It owns scoping, a substantive main tr
 - Prefer the smallest change that satisfies those constraints. Do not modify working code without clear justification.
 - Reuse existing abstractions, helpers, dependencies, style, naming, structure, and error handling.
 - Use code comments to explain current behavior and its rationale. Use PR descriptions to explain what changed and why. In all maintainer-facing prose, never quote, paraphrase, or allude to task prompts, chat history, agent instructions, or the editing process. State relevant requirements, decisions, and evidence directly.
+- Avoid past-facing comment wording like "preserve the existing behavior"; state the actual backwards-compatibility constraint instead.
 - Note adjacent issues separately unless they are required to complete the requested change.
 - Add dependencies only when necessary. Prefer existing dependencies; if a new one is needed, choose the smallest viable option.
 
